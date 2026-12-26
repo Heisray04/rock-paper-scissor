@@ -1,36 +1,40 @@
-// Rock, Paper, Scissor
+// ROCK, PAPER, SCISSOR
 
 
-// Start button and text container
+// Start button, text container, and image
+const imgSection = document.querySelector('.image');
 const begin = document.querySelector('.begin');
 const startBtn = document.getElementById('start-game-btn');
-// Player and computer scoreboard
-const scoreBoard = document.querySelector('.score-board');
-const player = document.getElementById('player-score');
-const computer = document.getElementById('computer-score');
-// Game buttons container
-const buttonSection = document.querySelector('.button-section');
-// The three buttons
-const gameBtns = document.querySelectorAll('.button-section .btn');
-// Buttons for end of game
-const gameEnd = document.querySelector('.last-section');
-const tryAgainBtn = document.getElementById('try-again');
-const restartBtn = document.getElementById('restart');
-// Feedback text: Round result...
-const feedback = document.querySelector('.feedback');
-const result = document.getElementById('result');
-const winnerMsg = document.getElementById('winner-msg');
 
-const imgSection = document.querySelector('.image');
-const details = document.querySelector('details');
-const displayRound = document.querySelector('.display-round');
-const roundNumber = document.getElementById('round-number');
+// Game Menu
 const optionsMenu = document.querySelector('.options-menu');
 const seeRules = document.getElementById('see-rules');
 const toggle = document.querySelector('.material-symbols-outlined.toggle');
 const closeRulesBtn = document.getElementById('close-btn');
 const rules = document.querySelector('.rules');
-const menuBackground = document.querySelector('.menu-background');
+const onOffText = document.getElementById('on-off');
+
+// Player and computer scoreboard, and Round display
+const scoreBoard = document.querySelector('.score-board');
+const player = document.getElementById('player-score');
+const computer = document.getElementById('computer-score');
+const displayRound = document.querySelector('.display-round');
+const roundNumber = document.getElementById('round-number');
+
+// Game buttons container
+const buttonSection = document.querySelector('.button-section');
+const gameBtns = document.querySelectorAll('.button-section .btn');
+
+// Buttons for end of game
+const gameEnd = document.querySelector('.last-section');
+const tryAgainBtn = document.getElementById('try-again');
+const restartBtn = document.getElementById('restart');
+
+// Feedback text: Round result...
+const feedback = document.querySelector('.feedback');
+const result = document.getElementById('result');
+const winnerMsg = document.getElementById('winner-msg');
+
 
 let computerScore = 0;
 let playerScore = 0;
@@ -41,14 +45,8 @@ const options = 'Rock Paper Scissor '.repeat(3).trimEnd().split(' ');
 
 audio1.play();
 audio1.loop = true;
-
 begin.style.marginTop = 'auto';
 [scoreBoard, buttonSection, feedback, gameEnd].forEach(section => section.style.display = 'none');
-
-if (details.open) {
-    menuBackground.style.display = 'block';
-    console.log('sfjneusded');
-}
 
 startBtn.addEventListener('click', () => {
     setTimeout(() => {
@@ -76,7 +74,7 @@ seeRules.addEventListener('click', () => {
 closeRulesBtn.addEventListener('click', () => {
     setTimeout(() => {
         rules.style.display = 'none';
-        details.open = false;
+        optionsMenu.open = false;
         audio2.src = 'sounds/click-button.mp3';
         audio2.play();
     }, 500);
@@ -84,16 +82,21 @@ closeRulesBtn.addEventListener('click', () => {
 
 toggle.addEventListener('click', () => {
     if (toggle.textContent === 'toggle_on') {
+        onOffText.textContent = 'Off';
         toggle.textContent = 'toggle_off';
         toggle.style.color = 'rgb(56, 55, 55)';
         audio1.muted = true;
-        audio1.currentTime = 0;
         audio2.muted = true;
+        audio1.currentTime = 0;
+        audio1.pause();
+        audio2.pause();
     } else {
+        onOffText.textContent = 'On';
         toggle.textContent = 'toggle_on';
         toggle.style.color = 'rgb(1, 61, 9)';
         audio1.muted = false;
         audio2.muted = false;
+        audio1.play();
     }
 });
 
@@ -129,10 +132,10 @@ function givePoints(playerPick) {
         audio1.pause();
         audio1.currentTime = 0;
         displayRound.style.display = 'none';
-        details.style.display = 'none';
+        optionsMenu.style.display = 'none';
         setInterval(() => {
             audio1.play();
-        }, 5500);
+        }, 5000);
         [...gameBtns, restartBtn].forEach(btn => btn.style.display = 'none');
     }
     round++;
@@ -144,7 +147,7 @@ function resetOutput() {
     computer.textContent = 0;
     result.textContent = '';
     winnerMsg.textContent = '';
-    details.style.display = 'block';
+    optionsMenu.style.display = 'block';
     displayRound.style.display = 'block';
 }
 
