@@ -10,7 +10,7 @@
         <link rel="stylesheet" href="styles.css">
         <link rel="icon" href="favicon.jpg">
         <link rel="stylesheet" 
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=menu" />
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=toggle_on,toggle_off" />
     </head>
     
     <body>
@@ -19,15 +19,24 @@
         </header>
         <main class="main-container">
             <details class="options-menu">
-                <summary>
-                    <span class="material-symbols-outlined menu">menu</span>
-                    MENU
-                </summary>
-                <!-- <p>
-                    See rules
-                </p> -->
-                <details>
-                    <summary><b>Here are the rules</b></summary>
+                <summary>MENU</summary>
+                <button class="btn" id="see-rules">See Rules</button>
+                <div>
+                    <span>
+                        Volume: <span>On</span>
+                        <span class="material-symbols-outlined toggle">toggle_on</span>
+                    </span>
+                </div>
+            </details>
+            <section class="menu-background"></section>
+            <section class="image">
+                <img src="favicon.jpg" id="image">
+            </section>
+            <section class="rules">
+                <div>
+                    <h2>
+                        <b>Here are the rules</b>
+                    </h2>
                     <p>The player has to click a button to select his choice.</p>
                     <p>A point is given for each win.</p>
                     <p>— Rock smashes Scissor.</p>
@@ -35,26 +44,13 @@
                     <p>— Paper covers Rock.</p>
                     <p>
                         If the player's selection and the computer's selections are the same
-                    (e.g., rock and rock), it's a tie and hence no point is given.
+                        (e.g., rock and rock), it's a tie and hence no point is given.
                     </p>
                     <p>First to reach 3 rounds wins.</p>
                     <p>Goodluck!</p>
-                </details>
-            </details>
-            <!-- <section class="rules">
-                <b>Here are the rules</b>
-                <p>The player has to click a button to select his choice.</p>
-                <p>A point is given for each win.</p>
-                <p>— Rock smashes Scissor.</p>
-                <p>— Scissor cuts Paper.</p>
-                <p>— Paper covers Rock.</p>
-                <p>
-                    If the player's selection and the computer's selections are the same
-                (e.g., rock and rock), it's a tie and hence no point is given.
-                </p>
-                <p>First to reach 3 rounds wins.</p>
-                <p>Goodluck!</p>
-            </section> -->
+                    <button class="btn" id="close-btn">Close</button>
+                </div>
+            </section>
             <section class="display-round">
                 <p>ROUND <span id="round-number">1</span></p>
             </section>

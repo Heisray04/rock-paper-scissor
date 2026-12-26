@@ -18,8 +18,11 @@ body {
     font-size: 16px;
 }
 
-.material-symbols-outlined.menu {
+.material-symbols-outlined.toggle {
+    color: rgb(1, 61, 9);
     vertical-align: middle;
+    font-size: 2.5rem;
+    cursor: pointer;
   font-variation-settings:
   'FILL' 1,
   'wght' 800,
@@ -45,9 +48,7 @@ header {
     left: 0;
 }
 
-h1 {
-    text-shadow: 3px 3px 5px grey;
-}
+h1 { text-shadow: 3px 3px 5px grey; }
 
 .main-container {
     padding: 1rem;
@@ -58,7 +59,14 @@ h1 {
     height: 100%;
 }
 
+#image {
+    object-fit: cover;
+    width: min(100%, 400px);
+    height: min(100%, 400px);
+}
+
 details.options-menu {
+    display: none;
     font-weight: 900;
     align-self: flex-start;
     border: 2px solid rgb(6, 6, 92);
@@ -79,15 +87,37 @@ details.options-menu {
     text-align: left;
     line-height: 1.5;
     box-shadow: 0 0 10px 7px rgb(144, 144, 214);
+    z-index: 10;
 }
 
-/* .rules {
-    position: absolute;
+.options-menu div { margin-top: 0.5rem; }
+
+.rules, .menu-background {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: fixed;
     top: 0;
     left: 0;
-    height: 100vh;
-    background: grey;
-} */
+    background: rgba(94, 94, 95, 0.671);
+    padding: 1rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.rules h2 { text-align: center; margin-bottom: 1rem; }
+
+.rules div {
+    background: #f5f6f7;
+    padding: 1rem;
+    max-width: 400px;
+    text-align: left;
+    line-height: 1.5;
+    max-height: 500px;
+    overflow-y: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 7px 10px rgb(68, 68, 68);
+}
 
 details summary { text-align: center; font-size: 1.2rem; }
 

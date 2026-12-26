@@ -21,10 +21,16 @@ const feedback = document.querySelector('.feedback');
 const result = document.getElementById('result');
 const winnerMsg = document.getElementById('winner-msg');
 
+const imgSection = document.querySelector('.image');
 const details = document.querySelector('details');
 const displayRound = document.querySelector('.display-round');
 const roundNumber = document.getElementById('round-number');
-
+const optionsMenu = document.querySelector('.options-menu');
+const seeRules = document.getElementById('see-rules');
+const toggle = document.querySelector('.material-symbols-outlined.toggle');
+const closeRulesBtn = document.getElementById('close-btn');
+const rules = document.querySelector('.rules');
+const menuBackground = document.querySelector('.menu-background');
 
 let computerScore = 0;
 let playerScore = 0;
@@ -39,16 +45,56 @@ audio1.loop = true;
 begin.style.marginTop = 'auto';
 [scoreBoard, buttonSection, feedback, gameEnd].forEach(section => section.style.display = 'none');
 
+if (details.open) {
+    menuBackground.style.display = 'block';
+    console.log('sfjneusded');
+}
+
 startBtn.addEventListener('click', () => {
-    [begin, tryAgainBtn, restartBtn].forEach(elem => elem.style.display = 'none');
-    [scoreBoard, buttonSection].forEach(section => section.style.display = 'flex');
-    [feedback, gameEnd].forEach(section => section.style.display = 'block');
-    audio2.src = 'sounds/game-start.mp3';
-    audio2.play();
-    audio1.src = 'sounds/background-music.mp3';
-    audio1.play();
-    audio1.loop = true;
-    displayRound.style.display = 'block';
+    setTimeout(() => {
+        optionsMenu.style.display = 'block';
+        [begin, tryAgainBtn, restartBtn, imgSection].forEach(elem => elem.style.display = 'none');
+        [scoreBoard, buttonSection].forEach(section => section.style.display = 'flex');
+        [feedback, gameEnd].forEach(section => section.style.display = 'block');
+        audio2.src = 'sounds/game-start.mp3';
+        audio2.play();
+        audio1.src = 'sounds/background-music.mp3';
+        audio1.play();
+        audio1.loop = true;
+        displayRound.style.display = 'block';
+    }, 500);
+});
+
+seeRules.addEventListener('click', () => {
+    setTimeout(() => {
+        rules.style.display = 'flex';
+        audio2.src = 'sounds/click-button.mp3';
+        audio2.play();
+    }, 500);
+});
+
+closeRulesBtn.addEventListener('click', () => {
+    setTimeout(() => {
+        rules.style.display = 'none';
+        details.open = false;
+        audio2.src = 'sounds/click-button.mp3';
+        audio2.play();
+    }, 500);
+});
+
+toggle.addEventListener('click', () => {
+    if (toggle.textContent === 'toggle_on') {
+        toggle.textContent = 'toggle_off';
+        toggle.style.color = 'rgb(56, 55, 55)';
+        audio1.muted = true;
+        audio1.currentTime = 0;
+        audio2.muted = true;
+    } else {
+        toggle.textContent = 'toggle_on';
+        toggle.style.color = 'rgb(1, 61, 9)';
+        audio1.muted = false;
+        audio2.muted = false;
+    }
 });
 
 const generateComputerScore = () => options[Math.floor(Math.random() * options.length)];
@@ -86,7 +132,7 @@ function givePoints(playerPick) {
         details.style.display = 'none';
         setInterval(() => {
             audio1.play();
-        }, 5000);
+        }, 5500);
         [...gameBtns, restartBtn].forEach(btn => btn.style.display = 'none');
     }
     round++;
@@ -119,15 +165,17 @@ function resetGame() {
 gameBtns.forEach(btn => btn.addEventListener('click', () => givePoints(btn.textContent)));
 
 restartBtn.addEventListener('click', () => {
-    audio2.src = 'sounds/game-start.mp3';
-    resetGame();
+    setTimeout(() => {
+        audio2.src = 'sounds/game-start.mp3';
+        resetGame();
+    }, 500);
 });
 
 tryAgainBtn.addEventListener('click', () => {
-    gameBtns.forEach(btn => btn.style.display = 'inline-block');
-    tryAgainBtn.style.display = 'none';
-    audio2.src = 'sounds/click-button.mp3';
-    resetGame();
+    setTimeout(() => {
+        gameBtns.forEach(btn => btn.style.display = 'inline-block');
+        tryAgainBtn.style.display = 'none';
+        audio2.src = 'sounds/click-button.mp3';
+        resetGame();
+    }, 500);
 });
-// audio1.muted = true;
-// audio2.muted = true;
