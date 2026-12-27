@@ -13,6 +13,7 @@ const toggle = document.querySelector('.material-symbols-outlined.toggle');
 const closeRulesBtn = document.getElementById('close-btn');
 const rules = document.querySelector('.rules');
 const onOffText = document.getElementById('on-off');
+const menuBackground = document.getElementById('menu-background');
 
 // Player and computer scoreboard, and Round display
 const scoreBoard = document.querySelector('.score-board');
@@ -78,6 +79,14 @@ closeRulesBtn.addEventListener('click', () => {
         audio2.src = 'sounds/click-button.mp3';
         audio2.play();
     }, 500);
+});
+
+optionsMenu.addEventListener('click', () => {
+    if (!optionsMenu.open) {
+        menuBackground.classList.add('menu-background');
+    } else {
+        menuBackground.classList.remove('menu-background');
+    }
 });
 
 toggle.addEventListener('click', () => {
