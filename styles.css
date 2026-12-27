@@ -131,9 +131,8 @@ details summary { text-align: center; font-size: 1.2rem; outline: none; }
 .display-round {
     display: none;
     font-weight: 700;
-    font-size: 3rem;
+    font-size: 3.5rem;
     text-shadow: 7px 7px 2px rgb(68, 67, 67);
-    font-family: cursive;
     font-style: italic;
 }
 

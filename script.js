@@ -61,7 +61,7 @@ startBtn.addEventListener('click', () => {
         audio1.play();
         audio1.loop = true;
         displayRound.style.display = 'block';
-    }, 500);
+    }, 300);
 });
 
 seeRules.addEventListener('click', () => {
@@ -69,7 +69,7 @@ seeRules.addEventListener('click', () => {
         rules.style.display = 'flex';
         audio2.src = 'sounds/click-button.mp3';
         audio2.play();
-    }, 500);
+    }, 200);
 });
 
 closeRulesBtn.addEventListener('click', () => {
@@ -78,10 +78,10 @@ closeRulesBtn.addEventListener('click', () => {
         optionsMenu.open = false;
         audio2.src = 'sounds/click-button.mp3';
         audio2.play();
-    }, 500);
+    }, 200);
 });
 
-optionsMenu.addEventListener('click', () => {
+optionsMenu.querySelector('summary').addEventListener('click', () => {
     if (!optionsMenu.open) {
         menuBackground.classList.add('menu-background');
     } else {
@@ -96,13 +96,13 @@ toggle.addEventListener('click', () => {
         toggle.style.color = 'rgb(56, 55, 55)';
         audio1.muted = true;
         audio2.muted = true;
-        audio1.currentTime = 0;
         audio1.pause();
         audio2.pause();
     } else {
         onOffText.textContent = 'On';
         toggle.textContent = 'toggle_on';
         toggle.style.color = 'rgb(1, 61, 9)';
+        audio1.currentTime = 0;
         audio1.muted = false;
         audio2.muted = false;
         audio1.play();
@@ -180,7 +180,7 @@ restartBtn.addEventListener('click', () => {
     setTimeout(() => {
         audio2.src = 'sounds/game-start.mp3';
         resetGame();
-    }, 300);
+    }, 200);
 });
 
 tryAgainBtn.addEventListener('click', () => {
@@ -189,5 +189,5 @@ tryAgainBtn.addEventListener('click', () => {
         tryAgainBtn.style.display = 'none';
         audio2.src = 'sounds/click-button.mp3';
         resetGame();
-    }, 300);
-});
+    });
+}, 200);
