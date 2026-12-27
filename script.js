@@ -40,13 +40,10 @@ const winnerMsg = document.getElementById('winner-msg');
 let computerScore = 0;
 let playerScore = 0;
 let round = 1;
-const audio1 = new Audio('sounds/game-beginning.mp3');
+const audio1 = new Audio();
 const audio2 = new Audio();
 const options = 'Rock Paper Scissor '.repeat(3).trimEnd().split(' ');
 
-audio1.play();
-audio1.loop = true;
-begin.style.marginTop = 'auto';
 [scoreBoard, buttonSection, feedback, gameEnd].forEach(section => section.style.display = 'none');
 
 startBtn.addEventListener('click', () => {
@@ -57,7 +54,7 @@ startBtn.addEventListener('click', () => {
         [feedback, gameEnd].forEach(section => section.style.display = 'block');
         audio2.src = 'sounds/game-start.mp3';
         audio2.play();
-        audio1.src = 'sounds/background-music.mp3';
+        audio1.src = 'sounds/game-beginning.mp3';
         audio1.play();
         audio1.loop = true;
         displayRound.style.display = 'block';
@@ -74,10 +71,11 @@ seeRules.addEventListener('click', () => {
 
 closeRulesBtn.addEventListener('click', () => {
     setTimeout(() => {
-        rules.style.display = 'none';
-        optionsMenu.open = false;
         audio2.src = 'sounds/click-button.mp3';
         audio2.play();
+        rules.style.display = 'none';
+        optionsMenu.open = false;
+        menuBackground.classList.remove('menu-background');
     }, 200);
 });
 
