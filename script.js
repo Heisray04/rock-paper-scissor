@@ -144,7 +144,7 @@ function givePoints(playerPick) {
         optionsMenu.style.display = 'none';
         setInterval(() => {
             audio1.play();
-        }, 5000);
+        }, 7000);
         [...gameBtns, restartBtn].forEach(btn => btn.style.display = 'none');
     }
     round++;
@@ -180,7 +180,7 @@ restartBtn.addEventListener('click', () => {
     setTimeout(() => {
         audio2.src = 'sounds/game-start.mp3';
         resetGame();
-    }, 500);
+    }, 300);
 });
 
 tryAgainBtn.addEventListener('click', () => {
@@ -189,5 +189,5 @@ tryAgainBtn.addEventListener('click', () => {
         tryAgainBtn.style.display = 'none';
         audio2.src = 'sounds/click-button.mp3';
         resetGame();
-    }, 500);
+    }, 300);
 });
